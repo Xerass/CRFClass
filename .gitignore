@@ -1,0 +1,33 @@
+# Data (confidential, never commit)
+data/
+
+# Local spec
+IMPLEMENTATION_SPEC.md
+
+# Generated outputs
+reports/
+models/
+bundles/
+mlruns/
+runs/
+*.ckpt
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

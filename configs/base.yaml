@@ -1,0 +1,15 @@
+seed: 42
+
+paths:
+  canonical: data/canonical/documents.jsonl
+  parsed: data/parsed/documents.jsonl
+  splits: data/splits.json
+  runs: runs
+
+taxonomy: configs/taxonomy.yaml
+roles: configs/roles.yaml
+
+labels:
+  # A sub-agenda under several agendas: "separate" = one label per parent (label id "AGENDA::sub"),
+  # "merged" = one shared label (label id "sub"). Manuscript default is separate.
+  shared_subagenda_mode: separate

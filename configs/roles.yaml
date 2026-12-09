@@ -1,0 +1,18 @@
+roles: [Abstract, Introduction, Literature Review, Objectives, Methodology, Results, Conclusion, Other]
+
+# Roles a document may start with (cleaned docs start from the abstract).
+start_roles: [Abstract, Introduction]
+
+# Roles that may be entered from / left to any role. Note: with Other free, a first-order CRF
+# can't stop e.g. Methodology -> Other -> Introduction. Tighten once the format is known.
+free_roles: [Other]
+
+# Placeholder until the prescribed format arrives: which role a new section may switch to.
+allowed_next:
+  Abstract: [Introduction]
+  Introduction: [Objectives, Literature Review, Methodology]
+  Objectives: [Literature Review, Methodology]
+  Literature Review: [Objectives, Methodology]
+  Methodology: [Results]
+  Results: [Conclusion]
+  Conclusion: []

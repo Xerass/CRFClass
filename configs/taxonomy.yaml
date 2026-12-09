@@ -1,0 +1,7 @@
+# Sub-agendas get filled in when the BU RDE definitions arrive.
+agendas:
+  AANR: []
+  IEET: []
+  HHSM: []
+  CCA-DRRM: []
+  IELL: []

@@ -9,7 +9,5 @@ paths:
 taxonomy: configs/taxonomy.yaml
 roles: configs/roles.yaml
 
-labels:
-  # A sub-agenda under several agendas: "separate" = one label per parent (label id "AGENDA::sub"),
-  # "merged" = one shared label (label id "sub"). Manuscript default is separate.
-  shared_subagenda_mode: separate
+# Sub-agenda shared by several agendas: separate (one label per parent) | merged
+shared_subagenda_mode: separate

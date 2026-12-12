@@ -11,3 +11,10 @@ roles: configs/roles.yaml
 
 # Sub-agenda shared by several agendas: separate (one label per parent) | merged
 shared_subagenda_mode: separate
+
+crf:
+  dropout: 0.1
+  lr: 1.0e-3
+  weight_decay: 1.0e-4   # L2
+  max_epochs: 100
+  patience: 10

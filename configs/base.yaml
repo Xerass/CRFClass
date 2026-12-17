@@ -18,3 +18,30 @@ crf:
   weight_decay: 1.0e-4   # L2
   max_epochs: 100
   patience: 10
+
+classifier:
+  encoder: allenai/scibert_scivocab_uncased
+  max_tokens: 512
+  attention_hidden: 256
+  dropout: 0.1
+  class_weight_cap: 10.0
+  lambda_sub: 1.0          # tuned on validation folds
+  lambda_type: 1.0         # tuned on validation folds
+  frozen:
+    lr: 1.0e-3
+    weight_decay: 0.01
+    batch_size: 32
+    grad_accum: 1
+    bf16: false
+    max_epochs: 100
+    patience: 10
+  finetune:
+    train_top_layers: 3
+    lr: 1.0e-4             # attention + heads
+    lr_encoder: 2.0e-5     # SciBERT top layers
+    weight_decay: 0.01
+    batch_size: 8
+    grad_accum: 2          # effective batch 16
+    bf16: true
+    max_epochs: 20
+    patience: 3

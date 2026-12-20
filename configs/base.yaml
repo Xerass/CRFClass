@@ -45,3 +45,6 @@ classifier:
     bf16: true
     max_epochs: 20
     patience: 3
+
+  calibration:
+    bins: 5   # reliability diagram / ECE

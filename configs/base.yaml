@@ -27,6 +27,7 @@ classifier:
   class_weight_cap: 10.0
   lambda_sub: 1.0          # tuned on validation folds
   lambda_type: 1.0         # tuned on validation folds
+  results_blocks: 3   # "opening paragraphs" of the results
   frozen:
     lr: 1.0e-3
     weight_decay: 0.01
@@ -48,3 +49,8 @@ classifier:
 
   calibration:
     bins: 5   # reliability diagram / ECE
+  
+  evaluation:
+    bootstrap_resamples: 1000
+    mcnemar_exact_below: 25   # discordant pairs
+    target_accuracy: 0.85     # Eq. 5

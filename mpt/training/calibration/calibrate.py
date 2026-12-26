@@ -10,17 +10,17 @@ GRID = torch.linspace(0.05, 0.95, 19)
 def fit_temperatures(logits: torch.Tensor, y: torch.Tensor, max_iter: int = 100) -> torch.Tensor:
     """One temperature per agenda: calibrated score = sigmoid(z_k / T_k)."""
     logits, y = logits.float(), y.float()
-    log_t = torch.zeros(logits.shape[1], requires_grad=True)   # T = exp(log_t) stays positive
-    opt = torch.optim.LBFGS([log_t], lr=0.1, max_iter=max_iter)
+    log_t = torch.zeros(logits.shape[1], requires_grad=True)   # T = exp(log_t), kept within 0.05..20
+    opt = torch.optim.LBFGS([log_t], max_iter=max_iter, line_search_fn="strong_wolfe")
 
     def closure():
         opt.zero_grad()
-        loss = F.binary_cross_entropy_with_logits(logits / log_t.exp(), y)
+        loss = F.binary_cross_entropy_with_logits(logits / log_t.clamp(-3, 3).exp(), y)
         loss.backward()
         return loss
 
     opt.step(closure)
-    return log_t.detach().exp()
+    return log_t.detach().clamp(-3, 3).exp()
 
 
 def reliability(probs: torch.Tensor, y: torch.Tensor, bins: int = 5) -> list[dict]:
@@ -47,7 +47,7 @@ def _exact_match(pred: torch.Tensor, y: torch.Tensor) -> float:
 
 def _assign_agendas(probs: torch.Tensor, threshold: torch.Tensor) -> torch.Tensor:
     """Same rule as classification.predict, if none passes take the top one"""
-    pred = probs > threshold   
+    pred = probs >= threshold
     top1 = F.one_hot(probs.argmax(dim=1), probs.shape[1]).bool()
     return torch.where(pred.any(dim=1, keepdim=True), pred, top1)
 
@@ -67,12 +67,12 @@ def tune_agenda_thresholds(probs: torch.Tensor, y: torch.Tensor, rounds: int = 3
 
 def tune_sub_thresholds(sub_probs: torch.Tensor, y_sub: torch.Tensor, y_agenda: torch.Tensor, child_mask: torch.Tensor) -> torch.Tensor:
     """one shared threshold per parent agenda, chosen on the documents that actually have said agenda"""
-    threshold = torch.full((sub_probs.shape[1],), 0.5)
-    for k in range(len(threshold)):
-        scores = []
-        for g in GRID:
-            threshold[k] = g
-            pred = sub_probs[:, k] > threshold[k]
-            scores.append(_exact_match(pred[child_mask[:, k]], y_sub[child_mask[:, k]]))
-        threshold[k] = GRID[max(range(len(scores)), key=scores.__getitem__)]
+    threshold = torch.full((child_mask.shape[0],), 0.5)
+    for a in range(len(threshold)):
+        kids, docs = child_mask[a].bool(), y_agenda[:, a].bool()
+        if not kids.any() or not docs.any():
+            continue
+        p, t = sub_probs[docs][:, kids], y_sub[docs][:, kids]
+        scores = [_exact_match(p >= g, t) for g in GRID]
+        threshold[a] = GRID[max(range(len(scores)), key=scores.__getitem__)]
     return threshold

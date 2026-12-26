@@ -47,10 +47,13 @@ classifier:
     max_epochs: 20
     patience: 3
 
-  calibration:
-    bins: 5   # reliability diagram / ECE
-  
-  evaluation:
-    bootstrap_resamples: 1000
-    mcnemar_exact_below: 25   # discordant pairs
-    target_accuracy: 0.85     # Eq. 5
+calibration:
+  bins: 5   # reliability diagram / ECE
+
+evaluation:
+  bootstrap_resamples: 1000
+  mcnemar_exact_below: 25   # discordant pairs
+  target_accuracy: 0.85     # Eq. 5
+
+features:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2

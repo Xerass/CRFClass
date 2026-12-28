@@ -6,7 +6,7 @@ import torch
 from sklearn.preprocessing import StandardScaler
 from mpt.schema import Block
 
-def __body_height(blocks: list[Block]) -> float:
+def _body_height(blocks: list[Block]) -> float:
     """reads most common font height"""
     counts = Counter()
     for b in blocks:

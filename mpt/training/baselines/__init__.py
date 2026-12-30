@@ -1,1 +1,2 @@
-"""Stage 2 baselines: TF-IDF + LR (abstract), TF-IDF + linear SVM (full text)."""
+"""Stage 2 baselines."""
+from .tfidf import TfidfBaseline, full_text

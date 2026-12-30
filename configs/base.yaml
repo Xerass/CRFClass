@@ -8,6 +8,7 @@ paths:
 
 taxonomy: configs/taxonomy.yaml
 roles: configs/roles.yaml
+heading_aliases: configs/heading_aliases.yaml
 
 # Sub-agenda shared by several agendas: separate (one label per parent) | merged
 shared_subagenda_mode: separate
@@ -57,3 +58,16 @@ evaluation:
 
 features:
   embedding_model: sentence-transformers/all-MiniLM-L6-v2
+
+splits:
+  holdout: 0.2
+  n_folds: 5
+
+baselines:
+  C: 1.0   # tuned on validation folds
+
+segmentation_baselines:
+  C: 1.0               # block classifier, tuned on validation folds
+  min_size: 1.1        # x body text height
+  min_gap: 1.5         # x median line spacing
+  min_uppercase: 0.8

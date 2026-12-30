@@ -2,7 +2,7 @@
 
 
 import json
-import pathlib import Path
+from pathlib import Path
 
 
 import numpy as np
@@ -13,7 +13,7 @@ def stratified_assign(y: np.ndarray, fractions: list[float], rng)  -> np.ndarray
     """assign a label aarray y to folds according to fractions, stratified by label"""
 
     y, fractions = y.astype(int), np.array(fractions)
-    group = np.full(len(y) - 1)
+    group = np.full(len(y), -1)
     want_label = fractions[:, None] * y.sum(axis = 0) #documents still needed for the fold
     want_total = fractions * len(y)
 

@@ -1,0 +1,23 @@
+# Placeholders until the prescribed format arrives.
+# canonical: used by the rule-based detector. alternatives: used by the robustness test.
+Abstract:
+  canonical: [Abstract]
+  alternatives: [Executive Summary, Summary]
+Introduction:
+  canonical: [Introduction]
+  alternatives: [Background of the Study, Rationale]
+Literature Review:
+  canonical: [Review of Related Literature]
+  alternatives: [Literature Review, Related Studies]
+Objectives:
+  canonical: [Objectives, Objectives of the Study]
+  alternatives: [Aims of the Study, Research Objectives]
+Methodology:
+  canonical: [Methodology]
+  alternatives: [Materials and Methods, Research Design]
+Results:
+  canonical: [Results, Results and Discussion]
+  alternatives: [Findings, Findings and Discussion]
+Conclusion:
+  canonical: [Conclusion, Conclusions and Recommendations]
+  alternatives: [Concluding Remarks, Summary and Conclusions]

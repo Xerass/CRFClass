@@ -71,3 +71,7 @@ segmentation_baselines:
   min_size: 1.1        # x body text height
   min_gap: 1.5         # x median line spacing
   min_uppercase: 0.8
+
+cleaning:
+  margin: 0.12           # top/bottom share of the page searched for headers
+  min_page_share: 0.3    # repeated on at least this share of pages

@@ -1,1 +1,2 @@
-"""Leakage-control cleaning: repeated headers/footers, TOC/references detection, adapter rule hooks."""
+"""Leakage-control cleaning."""
+from .cleaning import clean_document
